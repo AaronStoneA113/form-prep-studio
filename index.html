@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://img.buymeacoffee.com; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self' blob:;">
+  <title>Form Prep Studio (Offline)</title>
+  <meta name="description" content="Free offline tool to crop and resize photos or signatures to exact px, cm, mm, DPI, and KB limits (20KB-50KB), merge images and PDFs, compress or password-lock PDFs, and convert PDF pages to JPG or PNG. 100% local, zero uploads.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://onlyformprep.pages.dev/">
+  <meta property="og:title" content="Form Prep Studio - Offline Image &amp; PDF Form Prep">
+  <meta property="og:description" content="Resize images to exact KB and DPI, crop without squishing, merge images and PDFs, lock PDFs, and convert PDF to JPG/PNG offline in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://onlyformprep.pages.dev/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d10'/%3E%3Crect x='14' y='10' width='36' height='44' rx='5' fill='%2313161b' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Cpath d='M22 24h20M22 32h14M22 40h10' stroke='%23eef1f6' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='42' r='8' fill='%23f59e0b'/%3E%3Cpath d='M40.5 42l2.3 2.3 4.7-4.7' stroke='%23111317' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg class="brand-logo" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#1b1f26" stroke="#f59e0b" stroke-width="2.5"/>
+        <rect x="14" y="10" width="36" height="44" rx="5" fill="#0b0d10" stroke="#f59e0b" stroke-width="2.5"/>
+        <path d="M22 24h20M22 32h14M22 40h10" stroke="#eef1f6" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="45" cy="43" r="9" fill="#f59e0b"/>
+        <path d="M41 43l2.6 2.6 5.2-5.2" stroke="#111317" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Form Prep Studio</span>
+      <span class="badge">100% Offline</span>
+      <span class="sub-tag">Zero Uploads · No Auto-Download</span>
+    </div>
+    <nav class="tab-nav" aria-label="Tool Modes">
+      <button type="button" class="tab-btn active" data-tab="image">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+        <span>Image Prep</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="pdf-build">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6M9 15h6"/></svg>
+        <span>PDF Builder &amp; Size</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="pdf-img">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M10 15l2 2 4-4"/></svg>
+        <span>PDF to Image</span>
+      </button>
+    </nav>
+    <div class="header-actions">
+      <button type="button" id="loadDemoBtn" title="Load sample demo files into the active tab">Try Demo</button>
+      <button type="button" id="themeToggleBtn" title="Switch to Light Mode" aria-label="Toggle light/dark theme">
+        <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: IMAGE PREP -->
+    <section id="tab-image" class="tab-panel active">
+      <div class="two-col">
+        <aside class="sidebar">
+          <div class="card">
+            <div class="card-head">
+              <h2>1. Input Image</h2>
+              <button type="button" class="mini-btn" id="imgClearBtn">Clear</button>
+            </div>
+            <label class="dropzone" id="imgDropzone" for="imgFileInput">
+              <input type="file" id="imgFileInput" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/*" hidden>
+              <strong id="imgDropTitle">Drop image or click to browse</strong>
+              <span class="muted">JPG, JPEG, PNG, WebP, HEIC · EXIF stripped</span>
+            </label>
+            <div class="meta-line" id="imgSourceMeta">No file loaded</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>2. Dimensions &amp; DPI</h2>
+              <button type="button" class="mini-btn" id="imgSwapBtn" title="Swap Width and Height">Swap W/H</button>
+            </div>
+            <div class="grid-3">
+              <label class="field">
+                <span>Width</span>
+                <input type="number" id="imgWidth" min="1" step="any" value="200">
+              </label>
+              <label class="field">
+                <span>Height</span>
+                <input type="number" id="imgHeight" min="1" step="any" value="230">
+              </label>
+              <label class="field">
+                <span>Unit</span>
+                <select id="imgUnit">
+                  <option value="px" selected>px</option>
+                  <option value="cm">cm</option>
+                  <option value="mm">mm</option>
+                  <option value="in">in</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid-2">
+              <label class="field">
+                <span>DPI (written to header)</span>
+                <input type="number" id="imgDpi" min="72" max="1200" step="1" value="300">
+              </label>
+              <label class="field">
+                <span>Fit Mode</span>
+                <select id="imgFitMode">
+                  <option value="crop" selected>Crop to Fill</option>
+                  <option value="free">Free Crop</option>
+                  <option value="pad">Fit with Padding</option>
+                </select>
+              </label>
+            </div>
+            <div class="row-checks">
+              <label class="check-inline">
+                <input type="checkbox" id="imgLockAspect">
+                <span>Lock source aspect</span>
+              </label>
+              <label class="check-inline" id="padColorWrap" hidden>
+                <span>Pad color</span>
+                <input type="color" id="imgPadColor" value="#ffffff">
+              </label>
+            </div>
+            <div class="meta-line" id="imgTargetPxMeta">Target output: 200 × 230 px</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>3. Signature &amp; Cleanup</h2>
+            </div>
+            <label class="check-inline">
+              <input type="checkbox" id="imgSigClean">
+              <span>Clean scan / signature (B&amp;W high contrast)</span>
+            </label>
+            <label class="field" id="sigThreshWrap" hidden>
+              <span>White background threshold (<span id="sigThreshVal">175</span>)</span>
+              <input type="range" id="imgSigThresh" min="90" max="240" value="175">
+            </label>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>4. Format &amp; File Size (KB)</h2>
+            </div>
+            <div class="grid-3">
+              <label class="field">
+                <span>Format</span>
+                <select id="imgFormat">
+                  <option value="jpg" selected>JPG (.jpg)</option>
+                  <option value="jpeg">JPEG (.jpeg)</option>
+                  <option value="png">PNG (.png)</option>
+                  <option value="webp">WebP (.webp)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Min KB</span>
+                <input type="number" id="imgMinKb" min="0" step="1" placeholder="Optional">
+              </label>
+              <label class="field">
+                <span>Max KB</span>
+                <input type="number" id="imgMaxKb" min="1" step="1" placeholder="Optional">
+              </label>
+            </div>
+            <div class="meta-line">Leave Min/Max KB blank for high quality, or enter form limits.</div>
+          </div>
+        </aside>
+
+        <section class="workspace">
+          <div class="card crop-card">
+            <div class="card-head">
+              <h2>Interactive Crop &amp; Framing</h2>
+              <div class="btn-group">
+                <button type="button" class="mini-btn" id="imgRotateBtn">Rotate 90°</button>
+                <button type="button" class="mini-btn" id="imgResetCropBtn">Reset</button>
+              </div>
+            </div>
+            <div class="crop-stage" id="cropStage">
+              <canvas id="cropCanvas"></canvas>
+              <div class="empty-hint" id="cropEmptyHint">Drop or load an image to frame, crop, and preview</div>
+            </div>
+            <div class="crop-controls">
+              <label class="field-inline" id="cropZoomWrap">
+                <span>Zoom</span>
+                <input type="range" id="imgZoom" min="1" max="4" step="0.02" value="1">
+                <span id="imgZoomVal">100%</span>
+              </label>
+              <span class="muted" id="cropInstruction">Drag to pan · Scroll or slide to zoom</span>
+            </div>
+          </div>
+
+          <div class="card output-card">
+            <div class="card-head">
+              <h2>Output Preview &amp; Download</h2>
+              <span class="status-pill" id="imgStatusPill">Waiting for image</span>
+            </div>
+            <div class="preview-box">
+              <img id="imgOutputPreview" alt="Processed output preview" hidden>
+              <div class="empty-hint" id="imgPreviewHint">Your processed file preview appears here</div>
+            </div>
+            <div class="specs-grid" id="imgOutputSpecs">
+              <div><span class="spec-k">Format</span><strong id="specFmt">-</strong></div>
+              <div><span class="spec-k">Dimensions</span><strong id="specDim">-</strong></div>
+              <div><span class="spec-k">DPI</span><strong id="specDpi">-</strong></div>
+              <div><span class="spec-k">Exact Size</span><strong id="specSize">-</strong></div>
+            </div>
+            <div class="download-bar">
+              <label class="filename-wrap">
+                <span>File name</span>
+                <div class="filename-input-group">
+                  <input type="text" id="imgFileName" value="form_image" spellcheck="false">
+                  <span class="ext-tag" id="imgExtTag">.jpg</span>
+                </div>
+              </label>
+              <button type="button" class="primary" id="imgDownloadBtn" disabled>Download</button>
+            </div>
+            <div class="warn-line" id="imgNameWarn" hidden>Tip: Avoid spaces or special symbols for strict portals.</div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 2: PDF BUILDER & SIZE -->
+    <section id="tab-pdf-build" class="tab-panel">
+      <div class="two-col">
+        <aside class="sidebar">
+          <div class="card">
+            <div class="card-head">
+              <h2>1. Add Images &amp; PDFs</h2>
+              <button type="button" class="mini-btn" id="pdfClearBtn">Clear All</button>
+            </div>
+            <label class="dropzone" id="pdfDropzone" for="pdfBuildInput">
+              <input type="file" id="pdfBuildInput" accept=".jpg,.jpeg,.png,.webp,.heic,.heif,.pdf,image/*,application/pdf" multiple hidden>
+              <strong>Drop images and/or PDFs</strong>
+              <span class="muted">Mix JPG, PNG, WebP, HEIC &amp; PDF into one document</span>
+            </label>
+            <div class="meta-line" id="pdfQueueMeta">0 pages in queue</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>2. Page Layout &amp; Size Cap</h2>
+            </div>
+            <label class="field">
+              <span>Page Size</span>
+              <select id="pdfPageFit">
+                <option value="a4" selected>Fit all to A4 (recommended for mixed)</option>
+                <option value="letter">Fit all to Letter</option>
+                <option value="original">Keep Original Page Sizes</option>
+              </select>
+            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Target Max Size</span>
+                <input type="number" id="pdfMaxSize" min="10" step="1" placeholder="Optional">
+              </label>
+              <label class="field">
+                <span>Size Unit</span>
+                <select id="pdfSizeUnit">
+                  <option value="kb" selected>KB</option>
+                  <option value="mb">MB</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">
+              <span>Lock PDF with Password (optional)</span>
+              <input type="password" id="pdfLockPassword" placeholder="Leave blank for unlocked PDF" autocomplete="new-password">
+            </label>
+            <div class="meta-line">Stays lossless when under target. Automatically compresses pages if over target.</div>
+            <button type="button" class="primary full-btn" id="pdfBuildBtn" disabled>Build / Update PDF</button>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>3. Output &amp; Download</h2>
+              <span class="status-pill" id="pdfStatusPill">No pages</span>
+            </div>
+            <div class="specs-grid">
+              <div><span class="spec-k">Total Pages</span><strong id="pdfOutPages">-</strong></div>
+              <div><span class="spec-k">Exact Size</span><strong id="pdfOutSize">-</strong></div>
+              <div><span class="spec-k">Mode</span><strong id="pdfOutMode">-</strong></div>
+            </div>
+            <div class="download-bar">
+              <label class="filename-wrap">
+                <span>File name</span>
+                <div class="filename-input-group">
+                  <input type="text" id="pdfFileName" value="merged_document" spellcheck="false">
+                  <span class="ext-tag">.pdf</span>
+                </div>
+              </label>
+              <button type="button" class="primary" id="pdfDownloadBtn" disabled>Download PDF</button>
+            </div>
+            <div class="warn-line" id="pdfNameWarn" hidden>Tip: Avoid spaces or special symbols for strict portals.</div>
+          </div>
+        </aside>
+
+        <section class="workspace single-pane">
+          <div class="card full-height-card">
+            <div class="card-head">
+              <div>
+                <h2>Page Order</h2>
+                <span class="muted" id="pdfBuilderHint">Click any page to preview · Drag, type # position, or use bulk tools</span>
+              </div>
+              <div class="btn-group">
+                <button type="button" class="mini-btn" id="pdfSortNameBtn" disabled title="Sort pages alphabetically by filename">Sort A-Z</button>
+                <button type="button" class="mini-btn" id="pdfReverseBtn" disabled title="Reverse current page order">Reverse</button>
+                <button type="button" class="mini-btn" id="pdfCompactBtn" title="Toggle compact grid for large documents">Compact</button>
+              </div>
+            </div>
+            <div class="page-grid" id="pdfPageGrid">
+              <div class="empty-hint">No pages added yet</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- TAB 3: PDF TO IMAGE -->
+    <section id="tab-pdf-img" class="tab-panel">
+      <div class="two-col">
+        <aside class="sidebar">
+          <div class="card">
+            <div class="card-head">
+              <h2>1. Input PDF</h2>
+              <button type="button" class="mini-btn" id="p2iClearBtn">Clear</button>
+            </div>
+            <label class="dropzone" id="p2iDropzone" for="p2iInput">
+              <input type="file" id="p2iInput" accept=".pdf,application/pdf" hidden>
+              <strong>Drop a PDF or click to browse</strong>
+              <span class="muted">Supports password-protected PDFs locally</span>
+            </label>
+            <div class="meta-line" id="p2iSourceMeta">No PDF loaded</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>2. Extraction Settings</h2>
+            </div>
+            <label class="field">
+              <span>Pages (blank = all, e.g. 1-3, 5)</span>
+              <input type="text" id="p2iPages" placeholder="All pages">
+            </label>
+            <div class="grid-2">
+              <label class="field">
+                <span>Format</span>
+                <select id="p2iFormat">
+                  <option value="jpg" selected>JPG (.jpg)</option>
+                  <option value="jpeg">JPEG (.jpeg)</option>
+                  <option value="png">PNG (.png)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>DPI</span>
+                <input type="number" id="p2iDpi" min="72" max="600" step="1" value="200">
+              </label>
+            </div>
+            <div class="grid-2">
+              <label class="field">
+                <span>Max Width (px)</span>
+                <input type="number" id="p2iMaxW" min="100" step="1" placeholder="Auto from DPI">
+              </label>
+              <label class="field">
+                <span>Max KB / image</span>
+                <input type="number" id="p2iMaxKb" min="5" step="1" placeholder="Optional">
+              </label>
+            </div>
+            <label class="field">
+              <span>File name prefix</span>
+              <input type="text" id="p2iPrefix" value="page" spellcheck="false">
+            </label>
+            <button type="button" class="primary full-btn" id="p2iConvertBtn" disabled>Convert Pages</button>
+          </div>
+        </aside>
+
+        <section class="workspace single-pane">
+          <div class="card full-height-card">
+            <div class="card-head">
+              <h2>Extracted Images</h2>
+              <div class="btn-group">
+                <span class="status-pill" id="p2iStatusPill">Waiting for PDF</span>
+                <button type="button" class="primary mini-btn" id="p2iZipBtn" disabled>Download All (.zip)</button>
+              </div>
+            </div>
+            <div class="extracted-grid" id="p2iGrid">
+              <div class="empty-hint">Load a PDF and click Convert Pages</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="support-footer">
+    <div class="footer-left">
+      <span class="muted">All processing runs locally in your browser. Files never leave your device.</span>
+      <details class="seo-faq">
+        <summary>About &amp; Supported Formats</summary>
+        <p>Form Prep Studio prepares photos, signatures, and documents for online forms without uploading files. Convert JPG, JPEG, PNG, WebP, and HEIC; crop to exact px, cm, mm, or inch dimensions with DPI headers; compress to target Min/Max KB; combine images and PDFs into one size-capped or password-locked PDF; and extract PDF pages to JPG or PNG.</p>
+      </details>
+    </div>
+    <div class="support-links">
+      <span class="muted">Found this useful?</span>
+      <a href="https://buymeachai.in/roy_a13" target="_blank" rel="noopener noreferrer" class="chai-btn">
+        <span>☕</span><span>Buy me a chai</span>
+      </a>
+      <a href="https://www.buymeacoffee.com/roy_a13" target="_blank" rel="noopener noreferrer" class="bmc-btn">
+        <img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%F0%9F%8D%BA&slug=roy_a13&button_colour=f5c211&font_colour=000000&font_family=Poppins&outline_colour=000000&coffee_colour=FFDD00" alt="Buy me a coffee" height="36">
+      </a>
+    </div>
+  </footer>
+
+  <!-- Full-Page Preview Lightbox Modal -->
+  <div class="modal-backdrop" id="previewModal" hidden>
+    <div class="preview-modal-card">
+      <div class="preview-modal-head">
+        <div>
+          <strong id="previewModalTitle">Page Preview</strong>
+          <div class="muted" id="previewModalMeta"></div>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="mini-btn" id="previewPrevBtn">← Prev</button>
+          <button type="button" class="mini-btn" id="previewNextBtn">Next →</button>
+          <button type="button" class="primary mini-btn" id="previewActionBtn" hidden>Action</button>
+          <button type="button" class="mini-btn" id="previewCloseBtn">Close</button>
+        </div>
+      </div>
+      <div class="preview-modal-body">
+        <img id="previewModalImg" alt="Full page preview">
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Modal for encrypted PDFs -->
+  <div class="modal-backdrop" id="pwdModal" hidden>
+    <div class="modal-card">
+      <h3>Password-Protected PDF</h3>
+      <p class="muted" id="pwdModalFile">Enter password to unlock this PDF locally:</p>
+      <input type="password" id="pwdInput" placeholder="PDF password" autocomplete="off">
+      <div class="warn-line" id="pwdError" hidden>Incorrect password. Please try again.</div>
+      <div class="modal-actions">
+        <button type="button" id="pwdCancelBtn">Cancel</button>
+        <button type="button" class="primary" id="pwdSubmitBtn">Unlock</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/heic2any.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
