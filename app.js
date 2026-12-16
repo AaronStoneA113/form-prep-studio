@@ -383,6 +383,59 @@
     });
   }
 
+  function routeDroppedFiles(files) {
+    if (!files || !files.length) return;
+    if (activeTab === 'image') loadImageIntoPrep(files[0]);
+    else if (activeTab === 'pdf-build') addFilesToPdfQueue(files);
+    else if (activeTab === 'pdf-img') loadPdfForExtract(files[0]);
+  }
+
+  const workspaceOverlays = Array.from(document.querySelectorAll('.workspace-drop-overlay'));
+  const setWorkspaceOverlays = (show) => workspaceOverlays.forEach((o) => { o.hidden = !show; });
+  let windowDragDepth = 0;
+
+  window.addEventListener('dragenter', (e) => {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+      e.preventDefault();
+      windowDragDepth++;
+      setWorkspaceOverlays(true);
+    }
+  });
+  window.addEventListener('dragover', (e) => {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types).includes('Files')) {
+      e.preventDefault();
+    }
+  });
+  window.addEventListener('dragleave', () => {
+    windowDragDepth = Math.max(0, windowDragDepth - 1);
+    if (windowDragDepth === 0) setWorkspaceOverlays(false);
+  });
+  window.addEventListener('drop', (e) => {
+    if (!e.dataTransfer || !Array.from(e.dataTransfer.types).includes('Files')) return;
+    const targetDropzone = e.target && e.target.closest ? e.target.closest('.dropzone') : null;
+    windowDragDepth = 0;
+    setWorkspaceOverlays(false);
+    if (targetDropzone) return;
+    e.preventDefault();
+    if (e.dataTransfer.files && e.dataTransfer.files.length) {
+      routeDroppedFiles(Array.from(e.dataTransfer.files));
+    }
+  });
+  window.addEventListener('paste', (e) => {
+    if (!e.clipboardData) return;
+    const files = [];
+    for (const item of e.clipboardData.items) {
+      if (item.kind === 'file') {
+        const f = item.getAsFile();
+        if (f) files.push(f);
+      }
+    }
+    if (files.length) {
+      e.preventDefault();
+      routeDroppedFiles(files);
+    }
+  });
+
   // ==========================================================
   // TAB 1: IMAGE PREP
   // ==========================================================
@@ -1491,42 +1544,6 @@
     const blob = await zip.generateAsync({ type: 'blob' });
     const prefix = sanitizeName($('p2iPrefix').value, 'pages');
     triggerDownload(blob, `${prefix}_images.zip`);
-  });
-
-  // ==========================================================
-  // DEMO LOADER (Only runs when user clicks "Try Demo")
-  // ==========================================================
-  if ($('loadDemoBtn')) $('loadDemoBtn').addEventListener('click', async () => {
-    try {
-      if (activeTab === 'image') {
-        const res = await fetch('demo/sample-landscape-photo.jpg');
-        if (!res.ok) throw new Error('Demo files require serving via HTTP');
-        const blob = await res.blob();
-        const file = new File([blob], 'sample-landscape-photo.jpg', { type: 'image/jpeg' });
-        $('imgWidth').value = '200';
-        $('imgHeight').value = '230';
-        $('imgUnit').value = 'px';
-        $('imgMaxKb').value = '45';
-        updateTargetMeta();
-        await loadImageIntoPrep(file);
-      } else if (activeTab === 'pdf-build') {
-        const [r1, r2] = await Promise.all([
-          fetch('demo/sample-certificate.png'),
-          fetch('demo/sample-multipage.pdf')
-        ]);
-        if (!r1.ok || !r2.ok) throw new Error('Demo files require serving via HTTP');
-        const f1 = new File([await r1.blob()], 'sample-certificate.png', { type: 'image/png' });
-        const f2 = new File([await r2.blob()], 'sample-multipage.pdf', { type: 'application/pdf' });
-        await addFilesToPdfQueue([f1, f2]);
-      } else if (activeTab === 'pdf-img') {
-        const res = await fetch('demo/sample-multipage.pdf');
-        if (!res.ok) throw new Error('Demo files require serving via HTTP');
-        const f = new File([await res.blob()], 'sample-multipage.pdf', { type: 'application/pdf' });
-        await loadPdfForExtract(f);
-      }
-    } catch (e) {
-      alert(`Could not auto-load demo (${e.message}). You can drag-and-drop files from projects/onlyformprep/demo/ directly.`);
-    }
   });
 
   document.querySelectorAll('input[type="number"]').forEach((el) => enhanceNumberInput(el));

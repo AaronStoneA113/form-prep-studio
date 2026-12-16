@@ -240,6 +240,7 @@ main {
 }
 
 .workspace {
+  position: relative;
   padding: 16px;
   display: grid;
   grid-template-columns: minmax(320px, 1.2fr) minmax(290px, 0.9fr);
@@ -247,6 +248,45 @@ main {
   align-items: start;
   overflow-y: auto;
 }
+
+.workspace-drop-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgba(11, 13, 16, 0.82);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  pointer-events: none;
+}
+
+[data-theme="light"] .workspace-drop-overlay {
+  background: rgba(244, 246, 249, 0.86);
+}
+
+.workspace-drop-overlay[hidden] {
+  display: none !important;
+}
+
+.workspace-drop-box {
+  border: 2px dashed var(--accent);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 2rem 2.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  color: var(--text);
+}
+
+.workspace-drop-box svg { color: var(--accent); }
+.workspace-drop-title { font-size: 1rem; font-weight: 700; }
+.workspace-drop-sub { font-size: 0.8rem; color: var(--muted); }
 
 .workspace.single-pane {
   grid-template-columns: 1fr;
