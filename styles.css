@@ -925,9 +925,11 @@ input[type="range"] {
 
 .footer-left {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  max-width: 720px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  max-width: 760px;
 }
 
 .seo-faq summary {
