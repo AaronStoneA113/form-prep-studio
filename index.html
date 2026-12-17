@@ -410,6 +410,7 @@
   <footer class="support-footer">
     <div class="footer-left">
       <span class="muted">All processing runs locally in your browser. Files never leave your device.</span>
+      <a href="https://toolchest.pages.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--accent,#f59e0b);font-weight:600;text-decoration:none;">ToolChest</a>
       <details class="seo-faq">
         <summary>About &amp; Supported Formats</summary>
         <p>Form Prep Studio prepares photos, signatures, and documents for online forms without uploading files. Convert JPG, JPEG, PNG, WebP, and HEIC; crop to exact px, cm, mm, or inch dimensions with DPI headers; compress to target Min/Max KB; combine images and PDFs into one size-capped or password-locked PDF; and extract PDF pages to JPG or PNG.</p>
@@ -417,14 +418,39 @@
     </div>
     <div class="support-links">
       <span class="muted">Found this useful?</span>
+      <div class="smoke-wrap">
+        <div id="smokePopover" class="smoke-popover" role="dialog" aria-label="Buy me a smoke UPI QR" hidden>
+          <div class="popover-head">
+            <strong>Scan &amp; Pay</strong>
+            <button type="button" class="btn-xs" id="smokeCloseBtn" aria-label="Close QR popup">✕</button>
+          </div>
+          <div class="popover-qr-frame" id="smokeQrTrigger" title="Click for full-screen QR">
+            <img src="assets/smoke-qr.png" alt="Abhishek Roy UPI QR Code" />
+          </div>
+          <span class="popover-note">Click QR for full screen · Any UPI app</span>
+        </div>
+        <button type="button" class="chai-btn smoke-btn" id="smokeBtn" aria-expanded="false" aria-controls="smokePopover">
+          <span class="btn-emoji" aria-hidden="true">🚬</span><span>Buy me a smoke</span>
+        </button>
+      </div>
       <a href="https://buymeachai.in/roy_a13" target="_blank" rel="noopener noreferrer" class="chai-btn">
-        <span>☕</span><span>Buy me a chai</span>
+        <span class="btn-emoji" aria-hidden="true">☕</span><span>Buy me a chai</span>
       </a>
       <a href="https://www.buymeacoffee.com/roy_a13" target="_blank" rel="noopener noreferrer" class="bmc-btn">
         <img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%F0%9F%8D%BA&slug=roy_a13&button_colour=f5c211&font_colour=000000&font_family=Poppins&outline_colour=000000&coffee_colour=FFDD00" alt="Buy me a coffee" height="36">
       </a>
     </div>
   </footer>
+
+  <div id="smokeLightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-label="Full-screen QR Preview" hidden>
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span>🚬 Buy me a smoke · Scan with any UPI app</span>
+        <button type="button" class="btn-xs" id="smokeLightboxCloseBtn">Close</button>
+      </div>
+      <img src="assets/smoke-qr.png" alt="Abhishek Roy UPI QR Code" />
+    </div>
+  </div>
 
   <!-- Full-Page Preview Lightbox Modal -->
   <div class="modal-backdrop" id="previewModal" hidden>
