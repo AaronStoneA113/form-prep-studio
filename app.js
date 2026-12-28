@@ -2,7 +2,7 @@
   'use strict';
 
   if (window.pdfjsLib) {
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.js';
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdf.worker.min.mjs';
   }
 
   // ---------- Utilities ----------
@@ -337,7 +337,7 @@
     let retry = false;
     while (true) {
       try {
-        const task = window.pdfjsLib.getDocument({ data: uint8Array.slice(), password });
+        const task = window.pdfjsLib.getDocument({ data: uint8Array.slice(), password, isEvalSupported: false });
         const doc = await task.promise;
         return { doc, password };
       } catch (e) {
@@ -1050,7 +1050,7 @@
     const c = document.createElement('canvas');
     c.width = Math.round(vp.width);
     c.height = Math.round(vp.height);
-    await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+    await page.render({ canvasContext: c.getContext('2d'), canvas: c, viewport: vp }).promise;
     return c;
   }
 
@@ -1267,7 +1267,7 @@
 
     if (maxBytes > 0 && pdfBytes.length > maxBytes) {
       modeLabel = 'Compressed (Raster)';
-      const pdfJsDoc = await window.pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+      const pdfJsDoc = await window.pdfjsLib.getDocument({ data: pdfBytes.slice(), isEvalSupported: false }).promise;
       const dpis = [144, 110, 85, 72];
       let bestBytes = pdfBytes;
 
@@ -1458,6 +1458,11 @@
     const maxKb = Number($('p2iMaxKb').value) || 0;
     const prefix = sanitizeName($('p2iPrefix').value, 'page');
 
+    if (!pages.length) {
+      $('p2iStatusPill').textContent = 'No valid pages in range';
+      return;
+    }
+
     $('p2iStatusPill').textContent = `Converting ${pages.length} page(s)...`;
     $('p2iZipBtn').disabled = true;
     const grid = $('p2iGrid');
@@ -1487,6 +1492,7 @@
       tw.onclick = () => openPreviewModal('pdf-img', outIdx);
       const img = document.createElement('img');
       img.src = url;
+      img.alt = `Preview of PDF page ${pNum}`;
       tw.appendChild(img);
 
       const title = document.createElement('div');
