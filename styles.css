@@ -38,7 +38,7 @@ body {
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
-  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   font-size: 13px;
@@ -1016,6 +1016,12 @@ input[type="range"] {
   }
   .workspace {
     grid-template-columns: 1fr;
+  }
+  header .brand span:first-of-type {
+    font-size: clamp(14px, 3.8vw, 16px);
+  }
+  button:not(.btn-xs), select, input:not([type="range"]):not([type="color"]):not([type="checkbox"]) {
+    min-height: 44px;
   }
 }
 
