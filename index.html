@@ -53,7 +53,7 @@
       </button>
     </nav>
     <div class="header-actions">
-      <button type="button" id="themeToggleBtn" title="Switch to Light Mode" aria-label="Toggle light/dark theme">
+      <button type="button" id="themeToggleBtn" aria-label="Toggle light/dark theme">
         <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
         <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
@@ -81,7 +81,7 @@
           <div class="card">
             <div class="card-head">
               <h2>2. Dimensions &amp; DPI</h2>
-              <button type="button" class="mini-btn" id="imgSwapBtn" title="Swap Width and Height">Swap W/H</button>
+              <button type="button" class="mini-btn" id="imgSwapBtn">Swap W/H</button>
             </div>
             <div class="grid-3">
               <label class="field">
@@ -320,9 +320,9 @@
                 <span class="muted" id="pdfBuilderHint">Click any page to preview · Drag, type # position, or use bulk tools</span>
               </div>
               <div class="btn-group">
-                <button type="button" class="mini-btn" id="pdfSortNameBtn" disabled title="Sort pages alphabetically by filename">Sort A-Z</button>
-                <button type="button" class="mini-btn" id="pdfReverseBtn" disabled title="Reverse current page order">Reverse</button>
-                <button type="button" class="mini-btn" id="pdfCompactBtn" title="Toggle compact grid for large documents">Compact</button>
+                <button type="button" class="mini-btn" id="pdfSortNameBtn" disabled>Sort A-Z</button>
+                <button type="button" class="mini-btn" id="pdfReverseBtn" disabled>Reverse</button>
+                <button type="button" class="mini-btn" id="pdfCompactBtn">Compact</button>
               </div>
             </div>
             <div class="page-grid" id="pdfPageGrid">
@@ -430,9 +430,9 @@
         <div id="smokePopover" class="smoke-popover" role="dialog" aria-label="Buy me a smoke UPI QR" hidden>
           <div class="popover-head">
             <strong>Scan &amp; Pay</strong>
-            <button type="button" class="btn-xs" id="smokeCloseBtn" aria-label="Close QR popup">✕</button>
+            <button type="button" class="btn-xs" id="smokeCloseBtn" aria-label="Close QR popup"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>
-          <div class="popover-qr-frame" id="smokeQrTrigger" title="Click for full-screen QR">
+          <div class="popover-qr-frame" id="smokeQrTrigger">
             <img src="assets/smoke-qr.png" alt="Abhishek Roy UPI QR Code" />
           </div>
           <span class="popover-note">Click QR for full screen · Any UPI app</span>
